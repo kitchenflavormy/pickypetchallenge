@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Join Kitchen Flavor Malaysia's Hi!Meat Picky Pet Challenge and share your pet's real feeding reaction for a chance to win exciting rewards.">
+  <title>Hi!Meat Picky Pet Challenge | Kitchen Flavor Malaysia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #e91e35;
+      --red-dark: #b8001f;
+      --yellow: #ffd34d;
+      --yellow-dark: #edae1a;
+      --cream: #fff8e8;
+      --beige: #f8e4b8;
+      --ink: #2b1b14;
+      --white: #fff;
+      --muted: #70584d;
+      --radius-sm: 16px;
+      --radius: 26px;
+      --radius-lg: 40px;
+      --shadow: 0 12px 0 rgba(184, 0, 31, .11), 0 20px 42px rgba(80, 35, 15, .12);
+      --shadow-soft: 0 10px 28px rgba(80, 35, 15, .1);
+      --max: 1180px;
+      --section: clamp(64px, 9vw, 112px);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 18px 17px, rgba(233,30,53,.055) 0 5px, transparent 5.5px),
+        radial-gradient(circle at 9px 28px, rgba(233,30,53,.045) 0 3px, transparent 3.5px),
+        radial-gradient(circle at 27px 28px, rgba(233,30,53,.045) 0 3px, transparent 3.5px);
+      background-size: 86px 86px;
+      font-family: "Zen Maru Gothic", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    section { position: relative; padding: var(--section) 0; }
+    .container { width: min(calc(100% - 32px), var(--max)); margin-inline: auto; }
+    .narrow { width: min(calc(100% - 32px), 900px); margin-inline: auto; }
+    .section-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 10px; padding: 7px 14px;
+      border: 2px solid var(--red); border-radius: 999px;
+      background: var(--yellow); color: var(--red-dark);
+      font-weight: 900; font-size: .82rem; text-transform: uppercase; letter-spacing: .08em;
+      transform: rotate(-1deg);
+    }
+    .section-title {
+      margin: 0 0 16px; color: var(--red);
+      font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-size: clamp(2.15rem, 5vw, 4rem);
+      line-height: 1.02; letter-spacing: -.035em;
+    }
+    .section-intro { max-width: 760px; margin: 0 auto 38px; color: var(--muted); font-size: 1.06rem; }
+    .center { text-align: center; }
+    .surface {
+      background: rgba(255,255,255,.72); border: 4px solid var(--red);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 52px; padding: 13px 24px; border: 3px solid var(--red-dark);
+      border-radius: 999px; background: var(--red); color: var(--white);
+      box-shadow: 0 6px 0 var(--red-dark); font-weight: 900; line-height: 1.1;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--red-dark); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--red-dark); }
+    .btn-yellow { background: var(--yellow); color: var(--red-dark); border-color: var(--yellow-dark); box-shadow: 0 6px 0 var(--yellow-dark); }
+    .btn-yellow:hover { box-shadow: 0 9px 0 var(--yellow-dark); }
+    .btn-cream { background: var(--cream); color: var(--red-dark); border-color: var(--white); box-shadow: 0 6px 0 rgba(255,255,255,.45); }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .paw-divider { display: flex; justify-content: center; gap: 18px; color: var(--red); font-size: 1.35rem; opacity: .35; }
+
+    .awning {
+      height: 34px; position: relative; z-index: 20;
+      background: repeating-linear-gradient(90deg, var(--red) 0 52px, var(--white) 52px 104px);
+      border-bottom: 4px solid var(--red-dark);
+    }
+    .awning::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -18px; height: 18px;
+      background: radial-gradient(circle at 26px 0, var(--red) 0 26px, transparent 27px) 0 0 / 104px 22px repeat-x,
+                  radial-gradient(circle at 78px 0, var(--white) 0 26px, transparent 27px) 0 0 / 104px 22px repeat-x;
+    }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 100; background: rgba(255,248,232,.95);
+      backdrop-filter: blur(12px); border-bottom: 2px solid rgba(233,30,53,.18);
+    }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-weight: 700; color: var(--red); }
+    .logo-mark {
+      width: 46px; height: 46px; display: grid; place-items: center;
+      border: 3px solid var(--red); border-radius: 50%; background: var(--white); font-size: 1.25rem;
+    }
+    .nav-links { display: none; align-items: center; gap: 20px; font-weight: 800; font-size: .92rem; }
+    .nav-links a:not(.btn) { position: relative; }
+    .nav-links a:not(.btn)::after { content: ""; position: absolute; height: 3px; left: 0; right: 100%; bottom: -6px; background: var(--red); border-radius: 10px; transition: right .2s; }
+    .nav-links a:hover::after { right: 0; }
+    .nav-links .btn { min-height: 43px; padding: 10px 18px; }
+    .menu-toggle { width: 47px; height: 43px; border: 0; border-radius: 14px; background: var(--red); display: grid; place-items: center; color: white; font-size: 1.45rem; }
+    .mobile-menu {
+      display: grid; max-height: 0; overflow: hidden; transition: max-height .35s ease;
+      border-top: 0 solid rgba(233,30,53,.13);
+    }
+    .mobile-menu.open { max-height: 440px; border-top-width: 1px; }
+    .mobile-menu a { padding: 12px 20px; font-weight: 900; text-align: center; }
+    .mobile-menu a:last-child { margin: 8px 20px 22px; background: var(--red); color: white; border-radius: 999px; }
+
+    .hero { padding-top: 70px; overflow: hidden; }
+    .hero::before, .hero::after { content: "🐾"; position: absolute; font-size: clamp(4rem, 10vw, 8rem); opacity: .07; transform: rotate(-20deg); }
+    .hero::before { left: -18px; top: 130px; } .hero::after { right: -20px; bottom: 120px; transform: rotate(25deg); }
+    .hero-logo {
+      width: fit-content; margin: 0 auto 25px; padding: 10px 18px; border: 3px solid var(--red);
+      border-radius: 18px; background: white; color: var(--red); box-shadow: 0 6px 0 var(--red-dark);
+      font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-weight: 700;
+    }
+    .hero-title { margin: 0 auto 20px; max-width: 950px; text-align: center; font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; line-height: .9; letter-spacing: -.055em; }
+    .hero-title span { display: block; }
+    .hero-title .red {
+      color: var(--red); font-size: clamp(3.8rem, 10vw, 8.4rem);
+      -webkit-text-stroke: clamp(2px, .35vw, 5px) var(--white);
+      filter: drop-shadow(0 8px 0 var(--red-dark));
+    }
+    .hero-title .yellow {
+      color: var(--yellow); font-size: clamp(3.3rem, 8.5vw, 7.2rem);
+      -webkit-text-stroke: clamp(2px, .35vw, 5px) var(--red);
+      filter: drop-shadow(0 8px 0 var(--red-dark));
+      transform: rotate(-2deg); margin-top: 10px;
+    }
+    .hero-subtitle { max-width: 740px; margin: 32px auto 10px; text-align: center; font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-size: clamp(1.25rem, 3vw, 1.85rem); color: var(--red-dark); }
+    .hero-copy { max-width: 760px; margin: 0 auto 24px; text-align: center; color: var(--muted); }
+    .mini-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 40px; }
+    .mini-badges span { padding: 8px 15px; border: 2px solid var(--red); border-radius: 999px; background: white; color: var(--red); font-weight: 900; box-shadow: 0 4px 0 rgba(184,0,31,.15); }
+    .hero-stage { display: grid; grid-template-columns: 1fr; align-items: end; gap: 18px; max-width: 1050px; margin: 42px auto 0; }
+    .character {
+      min-height: 200px; display: grid; place-items: center; padding: 22px; text-align: center;
+      border: 4px dashed var(--red); border-radius: 48% 48% 26px 26px; background: var(--beige);
+      color: var(--red-dark); font-weight: 900; box-shadow: var(--shadow-soft);
+    }
+    .character .emoji { display: block; font-size: 4rem; }
+    .prize-cloud {
+      min-height: 330px; position: relative; display: grid; place-items: center; padding: 50px 28px 34px; text-align: center;
+      background: var(--white); border: 5px solid var(--red); border-radius: 45% 45% 35% 35% / 22% 22% 30% 30%;
+      box-shadow: var(--shadow);
+    }
+    .prize-cloud::before, .prize-cloud::after { content: ""; position: absolute; width: 80px; height: 80px; border: 5px solid var(--red); border-radius: 50%; background: white; z-index: -1; }
+    .prize-cloud::before { left: -25px; top: 70px; } .prize-cloud::after { right: -25px; top: 90px; }
+    .travel-badge {
+      position: absolute; top: -30px; right: 4px; width: 130px; height: 130px; display: grid; place-items: center;
+      padding: 16px; border: 5px solid white; border-radius: 50%; background: var(--red); color: white;
+      box-shadow: 0 8px 0 var(--red-dark); font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-weight: 700; line-height: 1.05; transform: rotate(8deg);
+    }
+    .image-placeholder {
+      width: 100%; min-height: 210px; display: grid; place-items: center; padding: 20px; text-align: center;
+      border: 3px dashed var(--red); border-radius: var(--radius); background: linear-gradient(135deg, var(--cream), var(--beige));
+      color: var(--red-dark); font-weight: 900;
+    }
+    .campaign-poster-crop {
+      width: 100%; height: 280px; display: block; object-fit: cover; object-position: center 49%;
+      border: 3px solid var(--red); border-radius: var(--radius);
+      background: var(--beige);
+    }
+    .flight { margin: 6px 0 0; color: var(--red); letter-spacing: 5px; }
+
+    .intro-box { position: relative; padding: clamp(28px, 5vw, 60px); }
+    .intro-box p { font-size: 1.08rem; }
+    .intro-badge { position: absolute; top: -25px; right: 18px; padding: 12px 18px; border: 3px solid var(--red-dark); border-radius: 14px; background: var(--yellow); color: var(--red-dark); font-weight: 900; transform: rotate(3deg); box-shadow: 0 5px 0 var(--yellow-dark); }
+    .decor-paw { position: absolute; color: var(--red); opacity: .13; font-size: 4rem; }
+    .decor-paw.one { left: 12px; bottom: 5px; transform: rotate(15deg); } .decor-paw.two { right: 20%; top: 5px; transform: rotate(-12deg); }
+
+    .alt { background: rgba(248,228,184,.46); border-block: 1px solid rgba(233,30,53,.1); }
+    .card-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .feature-card {
+      position: relative; padding: 28px 22px; background: white; border: 3px solid var(--red); border-radius: var(--radius);
+      box-shadow: 0 7px 0 rgba(184,0,31,.12); transition: transform .25s, box-shadow .25s;
+    }
+    .feature-card:hover { transform: translateY(-7px) rotate(-.5deg); box-shadow: 0 14px 0 rgba(184,0,31,.12); }
+    .feature-icon { width: 64px; height: 64px; display: grid; place-items: center; margin-bottom: 18px; border: 3px solid var(--red); border-radius: 50%; background: var(--yellow); font-size: 1.85rem; }
+    .feature-card h3 { margin: 0 0 8px; color: var(--red-dark); font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-size: 1.35rem; line-height: 1.15; }
+    .feature-card p { margin: 0; color: var(--muted); }
+    .corner-paw { position: absolute; right: 14px; top: 12px; color: var(--red); opacity: .2; }
+
+    .steps { display: grid; gap: 28px; position: relative; }
+    .step { text-align: center; position: relative; }
+    .step-icon {
+      width: 145px; height: 145px; margin: 0 auto 22px; display: grid; place-items: center;
+      border: 6px solid var(--red); border-radius: 50%; background: var(--yellow); font-size: 3.2rem;
+      box-shadow: 0 9px 0 var(--red-dark);
+    }
+    .step-number {
+      position: absolute; top: -8px; left: calc(50% - 70px); width: 42px; height: 42px; display: grid; place-items: center;
+      border: 3px solid white; border-radius: 50%; background: var(--red); color: white; font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-size: 1.2rem; font-weight: 700;
+    }
+    .step h3 { margin: 0 0 8px; color: var(--red); font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-size: 1.4rem; }
+    .step p { margin: 0; color: var(--muted); }
+    .social-callout { margin-top: 10px; color: var(--red-dark); font-weight: 900; }
+
+    .requirements { padding: clamp(26px, 5vw, 50px); }
+    .paw-list { list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 13px; }
+    .paw-list li { position: relative; padding-left: 34px; }
+    .paw-list li::before { content: "🐾"; position: absolute; left: 0; top: -1px; font-size: 1.1rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill { display: inline-block; padding: 8px 14px; border: 2px solid var(--red-dark); border-radius: 999px; background: var(--red); color: white; font-weight: 900; }
+    .pill:nth-child(even) { background: var(--yellow); color: var(--red-dark); }
+
+    .picky-layout { display: grid; gap: 18px; align-items: center; }
+    .sticker-title { padding: 30px 24px; text-align: center; border: 5px solid white; border-radius: 30px; background: var(--red); color: white; box-shadow: 0 9px 0 var(--red-dark); transform: rotate(-2deg); }
+    .sticker-title h2 { margin: 0; font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1; }
+    .picky-card { padding: 30px; }
+
+    .idea-grid { display: grid; gap: 16px; }
+    .idea-card { display: flex; align-items: flex-start; gap: 16px; padding: 22px; border: 3px solid var(--red); border-radius: 24px; background: white; box-shadow: 0 6px 0 rgba(184,0,31,.1); }
+    .idea-num { flex: 0 0 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--yellow); color: var(--red-dark); font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-weight: 700; }
+    .idea-card h3 { margin: 0 0 5px; color: var(--red); font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; }
+    .idea-card p { margin: 0; color: var(--muted); }
+    .friendly-note { margin-top: 22px; padding: 15px 20px; border-left: 6px solid var(--yellow); border-radius: 10px 20px 20px 10px; background: rgba(255,255,255,.8); font-weight: 800; }
+
+    .prize-section { background: var(--red); color: white; overflow: hidden; }
+    .prize-section::before { content: "★  🐾  ★  🐾  ★"; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); color: var(--yellow); opacity: .35; font-size: 2rem; white-space: nowrap; }
+    .prize-section .section-title { color: var(--yellow); }
+    .prize-section .section-intro { color: rgba(255,255,255,.82); }
+    .prize-grid { display: grid; gap: 22px; }
+    .prize-card { position: relative; padding: 28px; border: 5px solid var(--yellow); border-radius: 32px; background: var(--cream); color: var(--ink); box-shadow: 0 10px 0 var(--red-dark); }
+    .prize-card.grand { padding-top: 40px; }
+    .prize-label { display: inline-block; margin-bottom: 12px; padding: 7px 14px; border-radius: 999px; background: var(--red); color: white; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; }
+    .prize-card h3 { margin: 0 0 10px; color: var(--red); font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.05; }
+    .prize-card p { color: var(--muted); }
+    .prize-visual { min-height: 230px; margin-top: 20px; }
+    .ribbon { position: absolute; top: -18px; right: 15px; padding: 12px 15px; border: 3px solid var(--red-dark); border-radius: 12px; background: var(--yellow); color: var(--red-dark); font-weight: 900; transform: rotate(4deg); }
+    .disclaimer { font-size: .82rem; color: var(--muted); }
+
+    .timeline { display: grid; gap: 18px; }
+    .date-card { padding: 26px; border: 3px solid var(--red); border-radius: 26px; background: white; text-align: center; box-shadow: 0 7px 0 rgba(184,0,31,.12); }
+    .date-icon { font-size: 2.6rem; }
+    .date-card h3 { margin: 6px 0 8px; color: var(--red); font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; }
+    .date-card strong { font-size: 1.15rem; }
+
+    .store-layout { display: grid; gap: 24px; }
+    .locator { padding: clamp(24px, 5vw, 42px); }
+    .filter-grid { display: grid; gap: 12px; margin: 22px 0; }
+    .field label { display: block; margin-bottom: 6px; font-weight: 900; color: var(--red-dark); }
+    .field input, .field select {
+      width: 100%; min-height: 50px; padding: 11px 14px; border: 2px solid #e6b4a9;
+      border-radius: 15px; background: white; color: var(--ink); outline: none; transition: border .2s, box-shadow .2s;
+    }
+    .field input:focus, .field select:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(233,30,53,.1); }
+    .locator-placeholder { min-height: 180px; }
+
+    .form-card { padding: clamp(24px, 5vw, 48px); }
+    .form-grid { display: grid; gap: 18px; }
+    .field.full { grid-column: 1 / -1; }
+    .upload { padding: 15px; border: 2px dashed var(--red); border-radius: 15px; background: rgba(255,255,255,.55); }
+    .check { display: flex; gap: 11px; align-items: flex-start; font-weight: 700; }
+    .check input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--red); }
+    .success-message { display: none; margin-top: 20px; padding: 18px; border: 3px solid #278448; border-radius: 18px; background: #eaffef; color: #165b30; font-weight: 900; }
+    .success-message.show { display: block; animation: pop .4s ease; }
+    @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+
+    .guarantee { padding: 28px; border: 3px dashed var(--red); border-radius: 30px; background: rgba(255,255,255,.6); }
+    .guarantee h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item { border: 3px solid var(--red); border-radius: 20px; background: white; overflow: hidden; box-shadow: 0 5px 0 rgba(184,0,31,.1); }
+    .faq-question { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 18px 20px; border: 0; background: white; color: var(--ink); text-align: left; font-weight: 900; }
+    .faq-icon { flex: 0 0 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: white; font-size: 1.3rem; transition: transform .3s; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-answer p { margin: 0; padding: 0 20px 20px; color: var(--muted); }
+    .faq-item.open .faq-answer { max-height: 180px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .terms { padding: clamp(24px, 5vw, 46px); border-radius: 30px; background: rgba(255,255,255,.66); }
+    .terms ol { padding-left: 24px; }
+    .terms li { margin-bottom: 9px; padding-left: 6px; }
+
+    .final-cta { overflow: hidden; background: var(--red); color: white; text-align: center; }
+    .final-cta::before, .final-cta::after { content: "🐾"; position: absolute; color: var(--yellow); opacity: .2; font-size: 8rem; }
+    .final-cta::before { left: -20px; top: 10px; transform: rotate(-25deg); } .final-cta::after { right: -20px; bottom: 0; transform: rotate(20deg); }
+    .final-cta h2 { margin: 0 0 15px; color: var(--yellow); font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; font-size: clamp(2.4rem, 6vw, 5rem); line-height: .98; }
+    .final-cta p { max-width: 730px; margin: 0 auto 30px; color: rgba(255,255,255,.9); font-size: 1.08rem; }
+
+    footer { padding: 50px 0 30px; background: var(--red-dark); color: white; text-align: center; }
+    .footer-brand { font-family: "Frankfurter Medium", "Zen Maru Gothic", sans-serif; color: var(--yellow); font-size: 1.6rem; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 24px 0; font-weight: 800; }
+    footer small { color: rgba(255,255,255,.7); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (min-width: 650px) {
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .idea-grid { grid-template-columns: repeat(2, 1fr); }
+      .idea-card:last-child { grid-column: 1 / -1; }
+      .timeline { grid-template-columns: repeat(3, 1fr); }
+      .filter-grid { grid-template-columns: repeat(3, 1fr); }
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-stage { grid-template-columns: .7fr 1.5fr .7fr; }
+      .character { min-height: 270px; }
+      .character:first-child { transform: rotate(-3deg); }
+      .character:last-child { transform: rotate(3deg); }
+      .travel-badge { right: -28px; }
+    }
+    @media (min-width: 850px) {
+      .menu-toggle, .mobile-menu { display: none; }
+      .nav-links { display: flex; }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .steps::before { content: ""; position: absolute; left: 16%; right: 16%; top: 72px; border-top: 5px dotted var(--red); opacity: .45; }
+      .step { z-index: 1; }
+      .picky-layout { grid-template-columns: .75fr 1.25fr; }
+      .prize-grid { grid-template-columns: 1.25fr .75fr; align-items: stretch; }
+      .prize-card.grand { grid-row: span 2; }
+      .store-layout { grid-template-columns: .85fr 1.15fr; align-items: center; }
+    }
+    @media (min-width: 1050px) {
+      .card-grid { grid-template-columns: repeat(4, 1fr); }
+      .nav-links { gap: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="awning" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Kitchen Flavor Malaysia home">
+        <span class="logo-mark">KF</span>
+        <span>Kitchen Flavor</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#how">How to Join</a><a href="#prizes">Prizes</a>
+        <a href="#submit">Submit</a><a href="#faq">FAQ</a>
+        <a class="btn" href="#how">Join Now</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+    <nav class="mobile-menu" aria-label="Mobile navigation">
+      <a href="#about">About</a><a href="#how">How to Join</a><a href="#prizes">Prizes</a>
+      <a href="#submit">Submit</a><a href="#faq">FAQ</a><a href="#how">Join Now</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-logo">Kitchen Flavor Malaysia · Logo Placeholder</div>
+        <h1 class="hero-title"><span class="red">Picky Pet</span><span class="yellow">Challenge</span></h1>
+        <p class="hero-subtitle">Think your pet is hard to impress? Let Hi!Meat take the challenge.</p>
+        <p class="hero-copy">Join the Kitchen Flavor Hi!Meat Picky Pet Challenge and share your pet’s real reaction after trying Hi!Meat. Whether your pet loves it instantly or takes time to decide, we want to see their honest feedback.</p>
+        <div class="actions">
+          <a class="btn" href="#how">🐾 Join The Challenge</a>
+          <a class="btn btn-yellow" href="#submit">Submit Entry →</a>
+        </div>
+        <div class="mini-badges"><span>✓ Real Trial</span><span>♥ Real Pets</span><span>★ Real Feedback</span></div>
+
+        <div class="hero-stage reveal">
+          <div class="character"><div><span class="emoji">🐱‍👨‍🍳</span>Insert Cat Chef Image Here</div></div>
+          <div class="prize-cloud">
+            <div class="travel-badge">✈ Win A Trip To Shanghai!</div>
+            <img class="campaign-poster-crop" src="assets/PPC.jpg" alt="Kitchen Flavor Picky Pet Challenge campaign poster featuring chef cat and dog characters and the Shanghai grand prize">
+            <div class="flight">✈ · · · · · · ·</div>
+          </div>
+          <div class="character"><div><span class="emoji">🐶‍👨‍🍳</span>Insert Dog Chef Image Here</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="narrow">
+        <div class="intro-box surface reveal">
+          <span class="intro-badge">Real Feeding Challenge</span>
+          <span class="decor-paw one">🐾</span><span class="decor-paw two">🐾</span>
+          <span class="section-kicker">Hello, picky eaters!</span>
+          <h2 class="section-title">What is the Picky Pet Challenge?</h2>
+          <p>The Picky Pet Challenge is a nationwide feeding challenge created for pet parents to share their pets’ honest reaction after trying Kitchen Flavor Hi!Meat.</p>
+          <p>Hi!Meat is made with high meat content, freeze-dried inclusions and a palatable recipe specially created for pets who may be picky with their food.</p>
+          <p><strong>Purchase Hi!Meat, record your pet’s reaction, share it online, and stand a chance to win exciting rewards.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="container center">
+        <span class="section-kicker">Four paws up</span>
+        <h2 class="section-title">Why Join This Challenge?</h2>
+        <p class="section-intro">A little food trial, a lot of personality—and rewards worth wagging about.</p>
+        <div class="card-grid">
+          <article class="feature-card reveal"><span class="corner-paw">🐾</span><div class="feature-icon">⚖️</div><h3>Let Your Pet Be The Judge</h3><p>Share your pet’s honest feeding reaction.</p></article>
+          <article class="feature-card reveal"><span class="corner-paw">🐾</span><div class="feature-icon">🥩</div><h3>Try Hi!Meat</h3><p>Discover a high-meat recipe made for better palatability.</p></article>
+          <article class="feature-card reveal"><span class="corner-paw">🐾</span><div class="feature-icon">🎁</div><h3>Win Exciting Rewards</h3><p>Complete the challenge and stand a chance to win grand prizes.</p></article>
+          <article class="feature-card reveal"><span class="corner-paw">🐾</span><div class="feature-icon">💛</div><h3>Join A Pet-Loving Community</h3><p>Be part of a community of pet parents sharing real feeding experiences.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="alt">
+      <div class="container center">
+        <span class="section-kicker">Easy as 1, 2, 3</span>
+        <h2 class="section-title">How To Join?</h2>
+        <p class="section-intro">Pick up a pack, capture that honest little face, and share the verdict with Malaysia.</p>
+        <div class="steps">
+          <article class="step reveal"><span class="step-number">1</span><div class="step-icon">🛒</div><h3>Purchase Any Hi!Meat Product</h3><p>Buy any Kitchen Flavor Hi!Meat product from participating pet shops or dealers.</p></article>
+          <article class="step reveal"><span class="step-number">2</span><div class="step-icon">📸</div><h3>Snap A Photo Or Video</h3><p>Capture your pet’s eating reaction and honest feedback.</p></article>
+          <article class="step reveal"><span class="step-number">3</span><div class="step-icon">#️⃣</div><h3>Hashtag & Collab</h3><p>Post your content publicly with the required hashtag and tag Kitchen Flavor Malaysia.</p><div class="social-callout">#PickyPetChallenge<br>@kitchenflavormalaysia</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="narrow">
+        <div class="requirements surface reveal">
+          <span class="section-kicker">The important bits</span>
+          <h2 class="section-title">Full Entry Requirements</h2>
+          <p>To qualify for the challenge, participants must:</p>
+          <ul class="paw-list">
+            <li>Purchase Kitchen Flavor Hi!Meat during the campaign period.</li>
+            <li>Post a public video, photo, or review on TikTok, Instagram, or Xiaohongshu.</li>
+            <li>Include the required hashtags in the caption.</li>
+            <li>Tag Kitchen Flavor Malaysia.</li>
+            <li>Submit the post link and purchase receipt through the campaign form.</li>
+            <li>Keep the post public until the campaign ends.</li>
+          </ul>
+          <div class="pills"><span class="pill">#HiMeat</span><span class="pill">#PickyPetChallenge</span><span class="pill">#KitchenFlavorMalaysia</span><span class="pill">@kitchenflavormalaysia</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="container picky-layout">
+        <div class="sticker-title reveal"><span>🐾</span><h2>What Counts As Picky?</h2></div>
+        <div class="picky-card surface reveal">
+          <ul class="paw-list">
+            <li>Sniffing food and walking away</li>
+            <li>Acting like a little food critic</li>
+            <li>Picking only their favorite bites</li>
+            <li>Any picky moment that feels too real</li>
+          </ul>
+          <p><strong>If your pet has a picky mealtime habit, this challenge is made for you.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="center"><span class="section-kicker">Camera-ready cuteness</span><h2 class="section-title">What Can You Post?</h2><p class="section-intro">Not sure what to create? Here are some ideas:</p></div>
+        <div class="idea-grid">
+          <article class="idea-card reveal"><span class="idea-num">1</span><div><h3>First Bite Reaction</h3><p>Record your pet’s first reaction when trying Hi!Meat.</p></div></article>
+          <article class="idea-card reveal"><span class="idea-num">2</span><div><h3>Before & After Mealtime</h3><p>Show your pet before feeding and after tasting Hi!Meat.</p></div></article>
+          <article class="idea-card reveal"><span class="idea-num">3</span><div><h3>Picky Pet Test</h3><p>Compare how your pet reacts to their usual food versus Hi!Meat.</p></div></article>
+          <article class="idea-card reveal"><span class="idea-num">4</span><div><h3>Honest Review</h3><p>Share what you and your pet think after trying the product.</p></div></article>
+          <article class="idea-card reveal"><span class="idea-num">5</span><div><h3>Daily Feeding Moment</h3><p>Show how Hi!Meat fits into your pet’s daily routine.</p></div></article>
+        </div>
+        <p class="friendly-note">📱 Content does not need to be professionally filmed. We welcome real, natural and honest feeding moments.</p>
+      </div>
+    </section>
+
+    <section id="prizes" class="prize-section">
+      <div class="container">
+        <div class="center"><span class="section-kicker">Big treats await</span><h2 class="section-title">Challenge Rewards</h2><p class="section-intro">Give us their honest verdict. You might just be packing for Shanghai.</p></div>
+        <div class="prize-grid">
+          <article class="prize-card grand reveal"><span class="ribbon">✈ Shanghai!</span><span class="prize-label">Grand Prize</span><h3>Shanghai Factory Tour 3D2N + 1-Year Hi!Meat Supply</h3><p>One lucky winner will win an exclusive trip to visit Kitchen Flavor’s factory in Shanghai, together with a 1-year Hi!Meat supply.</p><div class="image-placeholder prize-visual">🏙️<br>Insert Shanghai Skyline Image Here<br><strong>Win A Trip To Shanghai!</strong></div></article>
+          <article class="prize-card reveal"><span class="prize-label">5 Winners</span><h3>1-Year Hi!Meat Supply</h3><p>Five selected winners will receive a 1-year supply of Kitchen Flavor Hi!Meat.</p><div aria-hidden="true" style="font-size:3rem">🎁🐾</div></article>
+          <article class="prize-card reveal"><span class="prize-label">Participation Reward</span><h3>Kitchen Flavor Voucher</h3><p>Eligible participants who complete all challenge steps may receive a Kitchen Flavor voucher.</p><p class="disclaimer">Voucher redemption is subject to campaign terms and conditions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container center">
+        <span class="section-kicker">Save the dates</span><h2 class="section-title">Campaign Period</h2>
+        <div class="timeline">
+          <article class="date-card reveal"><div class="date-icon">🗓️</div><h3>Campaign Period</h3><strong>[Start Date] – [End Date]</strong></article>
+          <article class="date-card reveal"><div class="date-icon">⏰</div><h3>Submission Deadline</h3><strong>[Submission Deadline]</strong></article>
+          <article class="date-card reveal"><div class="date-icon">🏆</div><h3>Winner Announcement</h3><strong>[Winner Announcement Date]</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stores" class="alt">
+      <div class="container store-layout">
+        <div>
+          <span class="section-kicker">Shop near you</span><h2 class="section-title">Where To Buy Hi!Meat</h2>
+          <p>Kitchen Flavor Hi!Meat is available at participating dealers and selected pet stores across Malaysia.</p>
+          <p>Find your nearest participating store and purchase Hi!Meat to join the challenge.</p>
+          <a class="btn" href="#store-locator">🛍️ Find A Store Near You</a>
+        </div>
+        <div id="store-locator" class="locator surface reveal">
+          <h3 style="margin-top:0;color:var(--red);font-family:'Frankfurter Medium','Zen Maru Gothic',sans-serif;font-size:1.6rem">Friendly Store Finder</h3>
+          <div class="filter-grid">
+            <div class="field"><label for="state">State</label><select id="state"><option>Select state</option><option>Kuala Lumpur</option><option>Selangor</option><option>Penang</option><option>Johor</option></select></div>
+            <div class="field"><label for="area">Area</label><input id="area" placeholder="e.g. Petaling Jaya"></div>
+            <div class="field"><label for="store">Store Name</label><input id="store" placeholder="Search store"></div>
+          </div>
+          <div class="image-placeholder locator-placeholder">📍 Store locator / dealer list can be inserted here.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="submit">
+      <div class="narrow">
+        <div class="center"><span class="section-kicker">Last step!</span><h2 class="section-title">Submit Your Entry</h2><p class="section-intro">Already posted your content? Submit your entry here to complete your participation.</p></div>
+        <form id="entry-form" class="form-card surface" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="full-name">Full Name</label><input id="full-name" name="fullName" required autocomplete="name"></div>
+            <div class="field"><label for="phone">Contact Number</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+            <div class="field"><label for="email">Email Address</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+            <div class="field"><label for="pet-name">Pet Name</label><input id="pet-name" name="petName" required></div>
+            <div class="field"><label for="pet-type">Pet Type</label><select id="pet-type" name="petType" required><option value="">Select pet type</option><option>Cat</option><option>Dog</option></select></div>
+            <div class="field"><label for="product-purchased">Product Purchased</label><input id="product-purchased" name="productPurchased" required></div>
+            <div class="field"><label for="dealer">Store / Dealer Purchased From</label><input id="dealer" name="dealer" required></div>
+            <div class="field"><label for="platform">Post Platform</label><select id="platform" name="platform" required><option value="">Select platform</option><option>TikTok</option><option>Instagram</option><option>Xiaohongshu</option></select></div>
+            <div class="field full"><label for="post-link">Post Link</label><input id="post-link" name="postLink" type="url" placeholder="https://" required></div>
+            <div class="field full"><label for="receipt">Receipt Upload</label><input class="upload" id="receipt" name="receipt" type="file" accept="image/*,.pdf" required></div>
+            <label class="check field full"><input type="checkbox" required><span>I agree to the campaign terms and conditions.</span></label>
+            <div class="field full"><button class="btn" type="submit">🐾 Submit My Entry</button></div>
+          </div>
+          <div id="success-message" class="success-message" role="status">Thank you! Your entry has been received. Please make sure your post remains public until the campaign ends.</div>
+        </form>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="narrow">
+        <div class="guarantee reveal">
+          <span class="section-kicker">Here to help</span><h2 class="section-title">Picky Pet Guarantee</h2>
+          <p>We understand that every pet is different. If your pet does not enjoy Hi!Meat after trying it, eligible participants may apply for a picky pet refund guarantee under the campaign terms and conditions.</p>
+          <ul class="paw-list">
+            <li>Purchase Hi!Meat from a participating dealer.</li><li>Let your pet try the product.</li>
+            <li>Post your honest feeding experience.</li><li>Submit your receipt, post link and reason for refund request.</li>
+            <li>Return the product to the original store where it was purchased.</li>
+          </ul>
+          <p class="disclaimer">Refund approval is subject to product condition, proof of purchase and campaign eligibility.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="narrow">
+        <div class="center"><span class="section-kicker">Curious humans ask</span><h2 class="section-title">Frequently Asked Questions</h2></div>
+        <div class="faq-list">
+          <article class="faq-item"><button class="faq-question" aria-expanded="false"><span>Do I need to buy Hi!Meat to join?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes. A valid purchase receipt is required to participate.</p></div></article>
+          <article class="faq-item"><button class="faq-question" aria-expanded="false"><span>Can I join with both cat and dog products?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes, as long as each entry has a valid receipt and completed submission.</p></div></article>
+          <article class="faq-item"><button class="faq-question" aria-expanded="false"><span>Can I post on Instagram Story?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>Stories alone are not accepted because they disappear after 24 hours. Please post a public Reel, video, or feed post.</p></div></article>
+          <article class="faq-item"><button class="faq-question" aria-expanded="false"><span>Can I join if my account is private?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>No. Your post must be public until the campaign ends.</p></div></article>
+          <article class="faq-item"><button class="faq-question" aria-expanded="false"><span>What kind of content should I post?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>You can post your pet’s first reaction, feeding moment, honest review, picky pet test, or daily mealtime experience.</p></div></article>
+          <article class="faq-item"><button class="faq-question" aria-expanded="false"><span>How will winners be selected?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>Winners will be selected based on entry validity, content quality, creativity, and overall relevance to the Picky Pet Challenge theme. Kitchen Flavor Malaysia’s decision shall be final.</p></div></article>
+          <article class="faq-item"><button class="faq-question" aria-expanded="false"><span>Can I submit more than one entry?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes, multiple entries may be accepted if each entry follows the campaign requirements.</p></div></article>
+          <article class="faq-item"><button class="faq-question" aria-expanded="false"><span>When will winners be announced?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>Winners will be announced after the campaign ends on Kitchen Flavor Malaysia’s official social media channels.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms" class="alt">
+      <div class="narrow terms">
+        <h2 class="section-title">Terms & Conditions</h2>
+        <ol>
+          <li>This campaign is open to participants residing in Malaysia only.</li>
+          <li>Participants must purchase Kitchen Flavor Hi!Meat during the official campaign period.</li>
+          <li>Only public posts on TikTok, Instagram, or Xiaohongshu will be accepted.</li>
+          <li>Private accounts, deleted posts, or expired stories will not be eligible.</li>
+          <li>Participants must include the required hashtags and tag Kitchen Flavor Malaysia.</li>
+          <li>Each valid purchase receipt can only be used for one entry.</li>
+          <li>Kitchen Flavor Malaysia reserves the right to verify all entries.</li>
+          <li>Incomplete, duplicated, or invalid submissions may be disqualified.</li>
+          <li>Winners will be selected based on entry validity, content quality, creativity, and overall relevance to the Picky Pet Challenge theme. Kitchen Flavor Malaysia’s decision shall be final.</li>
+          <li>Prizes are not exchangeable for cash.</li>
+          <li>Kitchen Flavor Malaysia reserves the right to use submitted content for marketing and promotional purposes, with credit where applicable.</li>
+          <li>Kitchen Flavor Malaysia reserves the right to amend the campaign details, rewards, or terms without prior notice.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <h2>Ready To Challenge Your Picky Pet?</h2>
+        <p>Get Kitchen Flavor Hi!Meat, record your pet’s real reaction, and join the Picky Pet Challenge today. Your pet’s honest review could win you exciting rewards.</p>
+        <div class="actions"><a class="btn btn-yellow" href="#how">Join Now</a><a class="btn btn-cream" href="#stores">Find A Store</a><a class="btn btn-yellow" href="#submit">Submit Entry</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">Kitchen Flavor Malaysia</div>
+      <p>Premium nutrition made for real pets and real mealtime moments.</p>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Xiaohongshu</a><a href="#terms">Terms & Conditions</a></nav>
+      <small>© 2026 Kitchen Flavor Malaysia. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileMenu = document.querySelector('.mobile-menu');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.textContent = isOpen ? '×' : '☰';
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        const id = link.getAttribute('href');
+        if (id === '#') return;
+        const target = document.querySelector(id);
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          mobileMenu.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.textContent = '☰';
+        }
+      });
+    });
+
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        button.setAttribute('aria-expanded', isOpen);
+      });
+    });
+
+    const form = document.querySelector('#entry-form');
+    const successMessage = document.querySelector('#success-message');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      successMessage.classList.add('show');
+      successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      form.reset();
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
